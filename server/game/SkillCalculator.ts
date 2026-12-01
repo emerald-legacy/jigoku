@@ -39,7 +39,7 @@ const baseModifierEffects = [
     EffectName.SwitchBaseSkills
 ];
 
-export interface BaseSkill {
+interface BaseSkill {
     skill: number;
     modifiers: StatModifier[];
 }

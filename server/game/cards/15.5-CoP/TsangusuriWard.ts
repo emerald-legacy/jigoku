@@ -1,6 +1,6 @@
 import DrawCard from '../../DrawCard.js';
 import type BaseCard from '../../BaseCard.js';
-import type { Ring } from '../../Ring.js';
+import type Ring from '../../Ring.js';
 import { controlsShugenja } from '../controlsShugenja.js';
 import { cardCannot } from '../../effects.js';
 import { RestrictionType, RestrictionScope } from '../../Constants.js';

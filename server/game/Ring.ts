@@ -5,7 +5,7 @@ import type Player from './Player.js';
 import type DrawCard from './DrawCard.js';
 import type { StateViewer } from './types/StateViewer.js';
 
-export class Ring extends EffectSource {
+class Ring extends EffectSource {
     menu = [
         { command: 'flip', text: 'Flip' },
         { command: 'claim', text: 'Claim' },

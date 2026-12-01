@@ -101,7 +101,6 @@ import { ShuffleDeckAction, type ShuffleDeckProperties } from './ShuffleDeckActi
 import { SwitchConflictElementAction, type SwitchConflictElementProperties } from './SwitchConflictElementAction.js';
 import { SwitchConflictTypeAction, type SwitchConflictTypeProperties } from './SwitchConflictTypeAction.js';
 import { TaintAction, type TaintProperties } from './TaintAction.js';
-import { TakeControlAction, type TakeControlProperties } from './TakeControlAction.js';
 import { TakeFateFromRingAction, type TakeFateRingProperties } from './TakeFateFromRingAction.js';
 import { TakeRingAction, type TakeRingProperties } from './TakeRingAction.js';
 import { TakeFateAction, type TransferFateProperties } from './TakeFateAction.js';
@@ -250,9 +249,6 @@ export function sacrifice<Context extends AbilityContext = AbilityContext>(prope
 }
 export function taint<Context extends AbilityContext = AbilityContext>(propertyFactory: Derivable<TaintProperties, Context> = {}): TaintAction<Context> {
     return new TaintAction<Context>(propertyFactory);
-}
-export function takeControl<Context extends AbilityContext = AbilityContext>(propertyFactory: Derivable<TakeControlProperties, Context> = {}): TakeControlAction<Context> {
-    return new TakeControlAction<Context>(propertyFactory);
 }
 export function triggerAbility<Context extends AbilityContext = AbilityContext>(propertyFactory: Derivable<TriggerAbilityProperties, Context>): TriggerAbilityAction<Context> {
     return new TriggerAbilityAction<Context>(propertyFactory);

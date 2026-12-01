@@ -1,7 +1,7 @@
 import type { AbilityContext } from './AbilityContext.js';
 import type { GameActionName } from './GameActions/GameActionRegistry.js';
 import BaseCard from './BaseCard.js';
-import { EffectName, Element, elementTrait } from './Constants.js';
+import { Element, elementTrait } from './Constants.js';
 import type { StateViewer } from './types/StateViewer.js';
 
 const illegalActions = new Set([
@@ -16,7 +16,6 @@ const illegalActions = new Set([
     'putIntoPlay',
     'putIntoConflict',
     'returnToHand',
-    EffectName.TakeControl,
     'placeFate',
     'removeFate'
 ]);
