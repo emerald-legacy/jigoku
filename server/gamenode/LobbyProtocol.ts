@@ -217,7 +217,6 @@ export const InboundMessageSchema = z.discriminatedUnion('command', [
         arg: z.looseObject({ titleCardData: z.unknown(), shortCardData: z.array(z.unknown()).catch([]) })
     })
 ]);
-export type InboundMessage = z.infer<typeof InboundMessageSchema>;
 
 // ----- Outbound (game node → lobby) -----
 

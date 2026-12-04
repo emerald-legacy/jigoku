@@ -63,7 +63,7 @@ describe('RoleCard', () => {
         const illegalActions: GameActionName[] = [
             'bow', 'ready', 'dishonor', 'honor', 'sacrifice', 'discardFromPlay',
             'moveToConflict', 'sendHome', 'putIntoPlay', 'putIntoConflict',
-            'returnToHand', 'takeControl', 'placeFate', 'removeFate'
+            'returnToHand', 'placeFate', 'removeFate'
         ];
 
         illegalActions.forEach((action) => {

@@ -1,6 +1,6 @@
 import { CardType, EffectName, Location, Players } from '../../Constants.js';
 import type BaseCard from '../../BaseCard.js';
-import type { Ring } from '../../Ring.js';
+import type Ring from '../../Ring.js';
 import { PlayCharacterAsAttachment } from '../../PlayCharacterAsAttachment.js';
 import { loseKeyword, reduceCost } from '../../effects.js';
 import DrawCard from '../../DrawCard.js';

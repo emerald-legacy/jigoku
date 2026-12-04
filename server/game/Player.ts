@@ -139,7 +139,7 @@ export interface GamePlayerUser {
     settings?: GamePlayerUserSettings;
 }
 
-export interface InPlayScope {
+interface InPlayScope {
     attachments?: boolean;
     provinces?: boolean;
     holdings?: boolean;
@@ -159,7 +159,7 @@ function isInPlayScope(card: BaseCard, scope: InPlayScope): boolean {
     return !!scope.holdings && card.type === CardType.Holding && card.isFaceup() && card.isInProvince();
 }
 
-export class Player extends GameObject {
+class Player extends GameObject {
     user: GamePlayerUser;
     emailHash: string;
     declare id: string;

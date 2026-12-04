@@ -93,7 +93,7 @@ interface GameOptions {
     router?: GameRouter;
 }
 
-export class Game {
+class Game {
     private readonly events = new GameEventManager(this);
 
     effectEngine: EffectEngine;

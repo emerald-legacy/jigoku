@@ -89,7 +89,7 @@ function formatSkill(skill: number): string {
     return isNaN(skill) ? '-' : Math.max(skill, 0).toString();
 }
 
-export class DrawCard extends BaseCard {
+class DrawCard extends BaseCard {
     fromOutOfPlaySource?: BaseCard[];
     eventRegistrarForEphemeral?: EventRegistrar;
     /** RRG Ephemeral: removed from game by its own keyword, so no other effect moves it out (manual moves excepted). */

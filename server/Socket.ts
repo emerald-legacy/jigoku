@@ -6,7 +6,7 @@ import { logger } from './logger.js';
 import { secret } from './env.js';
 
 /** The part of a verified JWT payload the game node relies on. */
-export const SocketUserSchema = z.looseObject({ username: z.string() });
+const SocketUserSchema = z.looseObject({ username: z.string() });
 type SocketUser = z.infer<typeof SocketUserSchema>;
 
 /** Verifies a user's JWT: `done` gets why it failed, or the user it names. */

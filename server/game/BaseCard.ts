@@ -97,7 +97,7 @@ export interface CardSummary {
     [key: string]: unknown;
 }
 
-export class BaseCard extends EffectSource {
+class BaseCard extends EffectSource {
     controller: Player;
     declare game: Game;
 
