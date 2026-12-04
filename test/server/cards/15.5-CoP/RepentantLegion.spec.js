@@ -93,7 +93,6 @@ describe('Repentant Legion', function() {
             this.player2.clickCard(this.raze);
             this.player2.clickCard(this.dojiChallenger);
             this.player2.clickCard(attackersProvince);
-            this.player1.clickPrompt('No');
             expect(attackersProvince.isBroken).toBe(true);
             expect(this.player1).toHavePrompt('Triggered Abilities');
             expect(this.player1).toBeAbleToSelect(this.repentantLegion);

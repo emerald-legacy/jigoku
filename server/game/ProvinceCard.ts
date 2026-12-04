@@ -254,6 +254,10 @@ export class ProvinceCard extends BaseCard {
             return;
         }
 
+        if(breaker !== this.game.currentConflict?.attackingPlayer) {
+            return;
+        }
+
         for(const dynastyCard of this.cardsInSelf()) {
             const cardLabel = () => (dynastyCard.isFacedown() ? 'the facedown card' : dynastyCard);
             this.game.promptWithHandlerMenu(breaker, {

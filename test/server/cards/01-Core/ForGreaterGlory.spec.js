@@ -160,7 +160,6 @@ describe('For Greater Glory when Raze to the Ground breaks the attacker\'s own p
         });
 
         it('lets the defender react, as they broke it', function() {
-            this.player2.clickPrompt('No');
             expect(this.player2).toHavePrompt('Triggered Abilities');
             this.player2.clickCard(this.player2.findCardByName('for-greater-glory'));
             expect(this.raitsugu.fate).toBe(1);

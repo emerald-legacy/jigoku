@@ -113,8 +113,7 @@ describe('Ikoma Anakazu - own province broken outside conflict resolution', func
             this.player1.clickCard('raze-to-the-ground');
             this.player1.clickCard(this.toturi);
             this.player1.clickCard(this.garden);
-            expect(this.player2).toHavePrompt('Break Manicured Garden');
-            this.player2.clickPrompt('No');
+            expect(this.player2).not.toHavePrompt('Break Manicured Garden');
             this.player1.clickPrompt('No');
             expect(this.garden.isBroken).toBe(true);
             expect(this.ikomaAnakazu.isParticipating()).toBe(true);
