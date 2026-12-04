@@ -9,6 +9,7 @@ export interface InitiateConflictProperties extends PlayerActionProperties {
     canPass?: boolean;
     forcedDeclaredType?: ConflictType;
     forceProvinceTarget?: ProvinceCard;
+    additional?: boolean;
 }
 
 export class InitiateConflictAction<Context extends AbilityContext = AbilityContext> extends PlayerAction<InitiateConflictProperties, EventName.OnConflictInitiated, Context, 'canPass'> {
@@ -32,7 +33,8 @@ export class InitiateConflictAction<Context extends AbilityContext = AbilityCont
             event.player,
             properties.canPass,
             properties.forcedDeclaredType,
-            properties.forceProvinceTarget
+            properties.forceProvinceTarget,
+            properties.additional
         );
     }
 }

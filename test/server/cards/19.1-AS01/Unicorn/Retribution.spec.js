@@ -360,3 +360,85 @@ describe('Retribution! under Waning Hostilities', function () {
         });
     });
 });
+
+describe('Retribution! as an additional conflict', function () {
+    integration(function () {
+        beforeEach(function () {
+            this.setupTest({
+                phase: 'conflict',
+                player1: {
+                    inPlay: ['doji-diplomat', 'matsu-berserker']
+                },
+                player2: {
+                    inPlay: ['daidoji-uji', 'doji-hotaru'],
+                    hand: ['retribution-']
+                }
+            });
+            this.diplomat = this.player1.findCardByName('doji-diplomat');
+            this.berserker = this.player1.findCardByName('matsu-berserker');
+            this.uji = this.player2.findCardByName('daidoji-uji');
+            this.hotaru = this.player2.findCardByName('doji-hotaru');
+            this.retribution = this.player2.findCardByName('retribution-');
+            this.uji.honor();
+
+            this.playRetribution = (province) => {
+                this.player2.clickCard(this.retribution);
+                this.player2.clickCard(this.uji);
+                this.player2.clickRing('earth');
+                this.player2.clickCard(province);
+                this.player2.clickPrompt('Initiate Conflict');
+                this.player1.clickPrompt('Done');
+                this.noMoreActions();
+                this.player2.clickPrompt('No');
+                this.player2.clickPrompt('Don\'t resolve');
+            };
+            this.remaining = () => {
+                const manager = this.player2.player.conflictManager;
+                return {
+                    total: manager.getConflictOpportunities(),
+                    legal: manager.getLegalConflictTypes({})
+                };
+            };
+        });
+
+        it('leaves only the political conflict after a declared military conflict', function () {
+            this.noMoreActions();
+            this.initiateConflict({
+                attackers: [this.berserker],
+                defenders: [],
+                type: 'military',
+                ring: 'air',
+                province: this.player2.findCardByName('shameful-display', 'province 1')
+            });
+            this.noMoreActions();
+            this.player1.clickPrompt('No');
+            this.player1.clickPrompt('Don\'t resolve');
+            this.player2.pass(); // no Retribution yet
+
+            this.noMoreActions();
+            this.initiateConflict({
+                attackers: [this.hotaru],
+                defenders: [],
+                type: 'military',
+                ring: 'fire',
+                province: this.player1.findCardByName('shameful-display', 'province 1')
+            });
+            this.noMoreActions();
+            this.player2.clickPrompt('No');
+            this.player2.clickPrompt('Don\'t resolve');
+
+            this.noMoreActions();
+            this.initiateConflict({
+                attackers: [this.diplomat],
+                defenders: [],
+                type: 'political',
+                ring: 'void',
+                province: this.player2.findCardByName('shameful-display', 'province 2')
+            });
+            this.noMoreActions();
+            this.playRetribution(this.player1.findCardByName('shameful-display', 'province 2'));
+
+            expect(this.remaining()).toEqual({ total: 1, legal: ['political'] });
+        });
+    });
+});

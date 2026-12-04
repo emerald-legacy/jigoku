@@ -862,7 +862,8 @@ class Game {
         player: Player,
         canPass: boolean,
         forcedDeclaredType?: ConflictType,
-        forceProvinceTarget?: ProvinceCard
+        forceProvinceTarget?: ProvinceCard,
+        additional = false
     ): void {
         const conflict = new Conflict(
             this,
@@ -872,6 +873,7 @@ class Game {
             forceProvinceTarget,
             forcedDeclaredType
         );
+        conflict.additional = additional;
         this.queueStep(new ConflictFlow(this, conflict, canPass));
     }
 

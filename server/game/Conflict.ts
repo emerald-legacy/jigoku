@@ -72,6 +72,7 @@ export class Conflict extends GameObject {
     winnerDetermined = false;
     winnerSkill?: number;
     conflictProvince?: ProvinceCard | null;
+    additional = false;
 
     constructor(
         game: Game,
