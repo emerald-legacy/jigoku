@@ -35,8 +35,7 @@ describe('Callous Ashigaru when Raze to the Ground breaks its player\'s own prov
         });
 
         it('reacts only to the province its player broke', function() {
-            expect(this.player2).toHavePrompt('Break Manicured Garden');
-            this.player2.clickPrompt('No');
+            expect(this.player2).not.toHavePrompt('Break Manicured Garden');
             expect(this.player1).toHavePrompt('Break Entrenched Position');
             this.player1.clickPrompt('No');
             expect(this.player1).toHavePrompt('Triggered Abilities');
@@ -48,7 +47,6 @@ describe('Callous Ashigaru when Raze to the Ground breaks its player\'s own prov
             this.opponentCards = provinces.flatMap((location) => this.player2.player.getDynastyCardsInProvince(location));
             this.ownCards = provinces.flatMap((location) => this.player1.player.getDynastyCardsInProvince(location));
             expect(this.opponentCards.length).toBe(4);
-            this.player2.clickPrompt('No');
             this.player1.clickPrompt('No');
             this.player1.clickCard(this.callousAshigaru);
             expect(this.getChatLogs(5)).toContain('player1 uses Callous Ashigaru to discard Adept of the Waves, Adept of the Waves, Adept of the Waves and Adept of the Waves');

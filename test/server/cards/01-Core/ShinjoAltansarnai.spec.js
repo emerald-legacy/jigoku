@@ -33,8 +33,7 @@ describe('Shinjo Altansarnai', function() {
             this.player1.clickCard('raze-to-the-ground');
             this.player1.clickCard(this.shinjo);
             this.player1.clickCard(this.garden);
-            expect(this.player2).toHavePrompt('Break Manicured Garden');
-            this.player2.clickPrompt('No');
+            expect(this.player2).not.toHavePrompt('Break Manicured Garden');
             expect(this.player1).toHavePrompt('Break Entrenched Position');
             this.player1.clickPrompt('No');
             expect(this.player1).toHavePrompt('Triggered Abilities');

@@ -1428,7 +1428,7 @@ this.action('Turn attachment into character')
     </table>
     <ul class="edge">
       <li>Only provinces that aren't broken. Restriction: <code>RestrictionType.Break</code>.</li>
-      <li>Breaking removes every token from the province, adds "<em>breaker</em> has broken <em>province</em>!" to the chat and checks for a conquest victory. The breaker is then asked for each card in the province whether to discard it, also outside a conflict. Without an opponent (no breaker) only the tokens are removed.</li>
+      <li>Breaking removes every token from the province, adds "<em>breaker</em> has broken <em>province</em>!" to the chat and checks for a conquest victory. If the breaker is the attacking player of the current conflict, they are then asked for each card in the province whether to discard it (RRG "Breaking a Province"); otherwise no one may discard. Without an opponent (no breaker) only the tokens are removed.</li>
       <li>Raises <code>onBreakProvince</code> (<code>event.conflict</code>, <code>event.breaker</code>). Chat: "break <em>province</em>"; as a cost: "breaking <em>province</em>".</li>
     </ul>
     <pre><code>// Raze to the Ground: Reaction: After you win a [conflict-military] conflict against a non-stronghold province, dishonor a participating (friendly) character and break a faceup (friendly) province - break the attacked province.

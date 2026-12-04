@@ -165,7 +165,6 @@ describe('Glorious Victory when Raze to the Ground breaks the attacker\'s own pr
         });
 
         it('lets the defender react, as they broke it', function() {
-            this.player2.clickPrompt('No');
             expect(this.player2).toHavePrompt('Triggered Abilities');
             this.player2.clickCard(this.player2.findCardByName('glorious-victory'));
             expect(this.raitsugu.isHonored).toBe(true);
