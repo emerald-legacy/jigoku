@@ -61,7 +61,8 @@ export default class Retribution extends DrawCard {
                 initiateConflict({
                     target: context.player,
                     canPass: false,
-                    forcedDeclaredType: ConflictType.Military
+                    forcedDeclaredType: ConflictType.Military,
+                    additional: true
                 })
             ]))
             .chatText((context) => msg`declare a military conflict, attacking with ${context.target}`)

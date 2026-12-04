@@ -13,8 +13,9 @@ export default class ForcedRetirement extends DrawCard {
                 cardCondition: (card) => (card.isDishonored || card.isTainted) && !card.isParticipating()
             })
             .discardStatusToken((context) => ({ target: context.target.statusTokens }))
+            // no fate to return still counts as done, so the discard follows
             .removeFate((context) => ({
-                target: context.target,
+                target: context.target.getFate() > 0 ? context.target : [],
                 amount: context.target.getFate(),
                 recipient: context.target.owner
             }))

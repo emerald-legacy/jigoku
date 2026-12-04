@@ -1652,6 +1652,7 @@ this.reaction('Resolve the ring as if you were the attacker')
         <tr><td><code>canPass</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Whether the player may pass instead of declaring.</td></tr>
         <tr><td><code>forcedDeclaredType</code></td><td><code>ConflictType</code></td><td>none</td><td>The conflict must be of this type.</td></tr>
         <tr><td><code>forceProvinceTarget</code></td><td><code>ProvinceCard</code></td><td>none</td><td>The conflict must be declared against this province.</td></tr>
+        <tr><td><code>additional</code></td><td><code>boolean</code></td><td><code>false</code></td><td>The conflict is an additional one the ability granted (Retribution!): it uses up a conflict of its declared type. Without it, a conflict with <code>forcedDeclaredType</code> uses up the player's next conflict, whatever its type (Ivory Kingdoms Unicorn).</td></tr>
       </tbody>
     </table>
     <ul class="edge">

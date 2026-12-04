@@ -31,7 +31,7 @@ export class ConflictTracker {
         });
         if(conflict.conflictPassed) {
             conflict.attackingPlayer.declaredConflictOpportunities[ConflictType.Passed]++;
-        } else if(conflict.forcedDeclaredType) {
+        } else if(conflict.forcedDeclaredType && !conflict.additional) {
             conflict.attackingPlayer.declaredConflictOpportunities[ConflictType.Forced]++;
         } else if(conflict.declaredType) {
             conflict.attackingPlayer.declaredConflictOpportunities[conflict.declaredType]++;
