@@ -1170,12 +1170,12 @@ cardLastingEffect((context) =&gt; ({
     <p class="seen">Used by <a href="https://github.com/emerald-legacy/jigoku/blob/main/server/game/cards/01-Core/WayOfTheDragon.ts">Way of the Dragon</a>, <a href="https://github.com/emerald-legacy/jigoku/blob/main/server/game/cards/06-CotE/SmugglingDeal.ts">Smuggling Deal</a>, <a href="https://github.com/emerald-legacy/jigoku/blob/main/server/game/cards/02.4-TCT/KaiuInventor.ts">Kaiu Inventor</a>, <a href="https://github.com/emerald-legacy/jigoku/blob/main/server/game/cards/14.5-AHD/HidaEtsuji.ts">Hida Etsuji</a></p>
   </div>
 <div class="ref" id="ef-increaseLimitOnPrintedAbilities" data-name="increaseLimitOnPrintedAbilities">
-    <h3><code>increaseLimitOnPrintedAbilities(ability?)</code> <span class="kind">Card effect</span> <a class="anchor" href="#ef-increaseLimitOnPrintedAbilities">#</a></h3>
+    <h3><code>increaseLimitOnPrintedAbilities(abilities?)</code> <span class="kind">Card effect</span> <a class="anchor" href="#ef-increaseLimitOnPrintedAbilities">#</a></h3>
     <p>"You may trigger each ability printed on that character an additional time this round (or specified period)."</p>
     <table>
       <thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Meaning</th></tr></thead>
       <tbody>
-        <tr><td><code>ability</code></td><td><code>CardAbility</code></td><td>every printed ability</td><td>Only this printed ability gets the extra use.</td></tr>
+        <tr><td><code>abilities</code></td><td><code>CardAbility | true</code></td><td>every printed ability</td><td>Only this printed ability gets the extra use.</td></tr>
       </tbody>
     </table>
     <ul class="edge">
@@ -3704,16 +3704,16 @@ private hasTriggered(context: AbilityContext): boolean {
     <p class="seen">Used by <a href="https://github.com/emerald-legacy/jigoku/blob/main/server/game/cards/19.1-AS01/Lion/PlantedFields.ts">Planted Fields</a> (<code>addPlayerFlag</code>), <a href="https://github.com/emerald-legacy/jigoku/blob/main/server/game/cards/23-SN/Unicorn/LoyalWarhound.ts">Loyal Warhound</a> (<code>addFlag</code>)</p>
   </div>
 <div class="ref" id="ef-customFatePhaseFateRemoval" data-name="customFatePhaseFateRemoval">
-    <h3><code>customFatePhaseFateRemoval(func)</code> <span class="kind">Player effect</span> <a class="anchor" href="#ef-customFatePhaseFateRemoval">#</a></h3>
+    <h3><code>customFatePhaseFateRemoval(refillFunc)</code> <span class="kind">Player effect</span> <a class="anchor" href="#ef-customFatePhaseFateRemoval">#</a></h3>
     <p>"When fate would be removed from characters during the fate phase, instead distribute that fate among unclaimed rings as evenly as possible."</p>
     <table>
       <thead><tr><th>Parameter</th><th>Type</th><th>Default</th><th>Meaning</th></tr></thead>
       <tbody>
-        <tr><td><code>func</code></td><td><code>(player: Player, numFate: number) =&gt; void</code></td><td>required</td><td>Called after the fate phase removes fate from characters; <code>numFate</code> is how many fate went back to the general token pool.</td></tr>
+        <tr><td><code>refillFunc</code></td><td><code>(player: Player, numFate: number) =&gt; void</code></td><td>required</td><td>Called after the fate phase removes fate from characters; <code>numFate</code> is how many fate went back to the general token pool.</td></tr>
       </tbody>
     </table>
     <ul class="edge">
-      <li>The fate is still removed as usual; <code>func</code> decides what happens with that amount.</li>
+      <li>The fate is still removed as usual; <code>refillFunc</code> decides what happens with that amount.</li>
       <li>Called once per fate phase, for the first player in turn order who has the effect (their most recent one), covering both players' characters.</li>
     </ul>
     <pre><code>// Revered Bonshō: When fate would be removed from characters during the fate phase, instead distribute that fate among
