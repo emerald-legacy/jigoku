@@ -793,7 +793,7 @@ this.action('Copy another character\'s ability')
         duration: Duration.UntilEndOfPhase,
         effect: context.targetAbility ? gainAbility(context.targetAbility.abilityType, context.targetAbility) : []
     })))
-    .chatText((context) =&gt; msg`copy ${context.targetAbility.card}'s '${context.targetAbility.title}' ability`)
+    .chatText((context) =&gt; msg`copy ${context.targetAbility.card}'s '${verbatim(context.targetAbility.title)}' ability`)
     .max(perRound(1));</code></pre>
     <p class="seen">Used by <a href="https://github.com/emerald-legacy/jigoku/blob/main/server/game/cards/01-Core/TogashiYokuni.ts">Togashi Yokuni</a>, <a href="https://github.com/emerald-legacy/jigoku/blob/main/server/game/cards/06-CotE/SmugglingDeal.ts">Smuggling Deal</a>, <a href="https://github.com/emerald-legacy/jigoku/blob/main/server/game/cards/14.1-RaW/CountrysideTrader.ts">Countryside Trader</a>, <a href="https://github.com/emerald-legacy/jigoku/blob/main/server/game/cards/15.5-CoP/BattlefieldOrders.ts">Battlefield Orders</a></p>
   </div>
@@ -1358,7 +1358,7 @@ this.action('Increase a character\'s military skill')
     }, cardLastingEffect({
         effect: modifyMilitarySkill(2)
     }))
-    .chatText('grant 2 military skill to {0}')
+    .chatText('grant +2 military to {0}')
     .mayResolveAgain({ cost: loseHonor(), label: 'Lose 1 honor' })
     .max(perConflict(1));</code></pre>
     <p class="seen">Used by <a href="https://github.com/emerald-legacy/jigoku/blob/main/server/game/cards/01-Core/Banzai.ts">Banzai!</a>, <a href="https://github.com/emerald-legacy/jigoku/blob/main/server/game/cards/09.4-TCoH/Overhear.ts">Overhear</a>, <a href="https://github.com/emerald-legacy/jigoku/blob/main/server/game/cards/19.1-AS01/Crane/NaturesWrath.ts">Nature's Wrath</a>, <a href="https://github.com/emerald-legacy/jigoku/blob/main/server/game/cards/20-Core2/Lion/ALegionOfOne.ts">A Legion of One</a></p>
@@ -1498,7 +1498,7 @@ this.action('Move to another character')
       <li>It is always the fragment after "to"; a whole line is <a href="#b-message"><code>message()</code></a> or <a href="#b-chatMessage"><code>chatMessage()</code></a>.</li>
     </ul>
     <pre><code>// Banzai!: … that character gets +2[conflict-military] until the end of the conflict. …
-    .chatText('grant 2 military skill to {0}')
+    .chatText('grant +2 military to {0}')
 
 // Court Games: … Select one - either choose and honor a participating character you control, or your opponent chooses and dishonors …
     .chatText((context) =&gt; msg`${context.select.toLowerCase()}`)</code></pre>

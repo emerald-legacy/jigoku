@@ -598,7 +598,7 @@ this.conflictAction('Discard a character')
     .cost(costs.payHonor(3))
     .target({
         cardType: CardType.Character,
-        cardCondition: (card) =&gt; card.costAtMost(2)
+        cardCondition: (card) =&gt; card.costLessThan(3)
     }, discardFromPlay())
     .max(perRound(1));</code></pre>
     <p class="seen">Used by <a href="https://github.com/emerald-legacy/jigoku/blob/main/server/game/cards/01-Core/Assassination.ts">Assassination</a>, <a href="https://github.com/emerald-legacy/jigoku/blob/main/server/game/cards/01-Core/NobleSacrifice.ts">Noble Sacrifice</a>, <a href="https://github.com/emerald-legacy/jigoku/blob/main/server/game/cards/01-Core/Reprieve.ts">Reprieve</a>, <a href="https://github.com/emerald-legacy/jigoku/blob/main/server/game/cards/19.1-AS01/Neutral/ForcedRetirement.ts">Forced Retirement</a></p>

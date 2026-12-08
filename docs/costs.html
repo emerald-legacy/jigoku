@@ -870,7 +870,7 @@ this.reaction('Prevent a ring from being used for a conflict')
     <pre><code>// Assassination: Conflict Action: Lose 3 honor. Choose a character with printed cost 2 or lower – discard that character. (Max 1 per round.)
 this.conflictAction('Discard a character')
     .cost(costs.payHonor(3))
-    .target({ cardType: CardType.Character, cardCondition: (card) =&gt; card.costAtMost(2) }, discardFromPlay())
+    .target({ cardType: CardType.Character, cardCondition: (card) =&gt; card.costLessThan(3) }, discardFromPlay())
     .max(perRound(1));</code></pre>
     <p class="seen">Used by <a href="https://github.com/emerald-legacy/jigoku/blob/main/server/game/cards/01-Core/Assassination.ts">Assassination</a>, <a href="https://github.com/emerald-legacy/jigoku/blob/main/server/game/cards/20-Core2/Scorpion/MerchantOfDesires.ts">Merchant of Desires</a>, <a href="https://github.com/emerald-legacy/jigoku/blob/main/server/game/cards/01-Core/AdeptOfShadows.ts">Adept of Shadows</a>, <a href="https://github.com/emerald-legacy/jigoku/blob/main/server/game/cards/01-Core/CaptiveAudience.ts">Captive Audience</a></p>
   </div>

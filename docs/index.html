@@ -29,7 +29,7 @@
 <h2 id="start-steps">Your first card</h2>
 <p>The workflow for a new card. The paths use Assassination, which is already implemented, so you can compare your result with <code>server/game/cards/01-Core/Assassination.ts</code> and its spec:</p>
 <ol>
-    <li>Find its id and text in <code>test/json/Card/&lt;id&gt;.json</code>. The id is usually the name lower-cased, accents dropped, with every run of other characters replaced by <code>-</code> (Lion's Pride Brawler is <code>lion-s-pride-brawler</code>); some ids carry a suffix such as <code>-2</code>. Search with <code>ls test/json/Card | grep -i brawler</code>. Check whether a class has it already: <code>grep -r "static id = 'assassination'" server/game/cards</code>.</li>
+    <li>Find its id and text in <code>test/json/Card/&lt;id&gt;.json</code>. The id is usually the name lower-cased, accents dropped, with every run of other characters replaced by <code>-</code> (Lion's Pride Brawler is <code>lion-s-pride-brawler</code>); some ids carry a suffix such as <code>-2</code>. Search with <code>ls test/json/Card | grep -i brawler</code>. Check whether a class has it already: <code>grep -r "static id = 'assassination'" server/game/cards</code>. The card data isn't in the repo: <code>node bin/fetchdata.js prod</code> downloads it into <code>test/json/Card</code> (gitignored).</li>
     <li>Turn the text into builder calls (<a href="#start-order">card text to code</a>, <a href="#start-map">which method</a>) and write the class (<a href="#start-anatomy">anatomy</a>).</li>
     <li>Write its spec (<a href="#start-testing">testing a card</a>) and run it with <code>npm run jasmine -- test/server/cards/01-Core/Assassination.spec.js</code>, then <code>npm run typecheck</code> and <code>npm run lint</code>: the test run compiles without type checking.</li>
     <li>Ability not offered when you click the card? See <a href="engine.html#eng-debugging">debugging an ability that isn't offered</a>.</li>
@@ -48,7 +48,7 @@
     <div class="part" data-line="3">Choose a character with printed cost 2 or lower –</div>
     <div class="call" data-line="3">    .target({
         cardType: CardType.Character,
-        cardCondition: (card) =&gt; card.costAtMost(2)
+        cardCondition: (card) =&gt; card.costLessThan(3)
     },</div>
     <div class="part" data-line="4">discard that character.</div>
     <div class="call" data-line="4">    discardFromPlay())</div>
@@ -59,7 +59,7 @@
 <p>The full order of the calls, and which order the code enforces: <a href="builder.html#b-group-order">the order of the calls</a>. The order matters for types: a <a href="builder.html#b-chatText"><code>chatText()</code></a> after a <a href="builder.html#b-target"><code>target()</code></a> knows the target's card type, one before it doesn't.</p>
 
 <h2 id="start-anatomy">Anatomy of a card file</h2>
-<p>Every card is a class in its own PascalCase file under <code>server/game/cards/&lt;pack&gt;/</code> (plus a clan folder in newer packs), e.g. <code>server/game/cards/01-Core/Assassination.ts</code>. The pack is usually the one that first printed the card (the first <code>pack_id</code> in its JSON's <code>versions</code>; <code>core</code> is <code>01-Core</code>, <code>emerald-core-set</code> is <code>20-Core2</code>; for another pack, find an implemented card with the same <code>pack_id</code> and use its folder). The clan folder is the card's <code>faction</code>, capitalised (<code>20-Core2/Crab/</code>, <code>Neutral/</code>). The loader registers each default export by its <code>static id</code>; there is nothing else to register. A mistyped id loads silently under that id, so the card plays without abilities. Files directly in <code>server/game/cards/</code> and files starting with <code>_</code> are shared helpers, not cards.</p>
+<p>Every card is a class in its own PascalCase file under <code>server/game/cards/&lt;pack&gt;/</code> (plus a clan folder in newer packs), e.g. <code>server/game/cards/01-Core/Assassination.ts</code>. The pack is usually the one that first printed the card (the first <code>pack_id</code> in its JSON's <code>versions</code>; <code>core</code> is <code>01-Core</code>, <code>emerald-core-set</code> is <code>20-Core2</code>; for another pack, find an implemented card with the same <code>pack_id</code> and use its folder). The clan folder is the card's <code>faction</code>, capitalised (<code>20-Core2/Crab/</code>, <code>Neutral/</code>). The loader registers each default export by its <code>static id</code>; there is nothing else to register. A mistyped id loads silently under that id, so the card plays without abilities. A second class with an id that is already registered is skipped, with a warning in the log. Files directly in <code>server/game/cards/</code> and files starting with <code>_</code> are shared helpers, not cards.</p>
 <pre><code>import DrawCard from '../../DrawCard.js';
 import { CardType } from '../../Constants.js';
 import * as costs from '../../costs/index.js';
@@ -74,7 +74,7 @@ class Assassination extends DrawCard {
             .cost(costs.payHonor(3))
             .target({
                 cardType: CardType.Character,
-                cardCondition: (card) =&gt; card.costAtMost(2)
+                cardCondition: (card) =&gt; card.costLessThan(3)
             }, discardFromPlay())
             .max(perRound(1));
     }
@@ -328,7 +328,7 @@ this.whileAttached({
     <tbody>
         <tr><td><code>phase</code></td><td>Starting phase: <code>'setup'</code>, <code>'dynasty'</code>, <code>'draw'</code>, <code>'conflict'</code>, <code>'fate'</code>. <code>draw</code> and <code>fate</code> turn on that phase's action windows. player1 is the first player, so in <code>'conflict'</code> they act first and declare the first conflict.</td></tr>
         <tr><td><code>gameMode</code></td><td>A <code>GameMode</code> (default Stronghold); Emerald turns on its rules, e.g. one copy of an attachment per character.</td></tr>
-        <tr><td><code>player1</code>, <code>player2</code></td><td>Each player's cards and resources: <code>inPlay</code> (card ids, or <code>{ card, fate, honor, bowed, covert, attachments }</code>; <code>honor</code> is <code>'honored'</code> or <code>'dishonored'</code>), <code>hand</code>, <code>conflictDeck</code>, <code>conflictDiscard</code>, <code>dynastyDeck</code>, <code>dynastyDiscard</code>, <code>provinces</code>, <code>strongholdProvince</code>, <code>stronghold</code>, <code>role</code>, <code>faction</code>, <code>fate</code>, <code>honor</code> (unset, they are what setup and the phases before <code>phase</code> left, e.g. in <code>'conflict'</code> 10 honor each and 8 / 7 fate: set them when the spec counts them), <code>rings</code> (claimed rings, by element), and the deck sizes <code>conflictDeckSize</code>/<code>dynastyDeckSize</code>.</td></tr>
+        <tr><td><code>player1</code>, <code>player2</code></td><td>Each player's cards and resources: <code>inPlay</code> (card ids, or <code>{ card, fate, honor, bowed, covert, attachments }</code>; <code>honor</code> is <code>'honored'</code> or <code>'dishonored'</code>), <code>hand</code>, <code>conflictDeck</code>, <code>conflictDiscard</code>, <code>dynastyDeck</code>, <code>dynastyDiscard</code>, <code>provinces</code>, <code>strongholdProvince</code>, <code>stronghold</code>, <code>role</code>, <code>faction</code>, <code>fate</code>, <code>honor</code> (unset, they are what setup and the phases before <code>phase</code> left, e.g. in <code>'conflict'</code> 10 honor each and 8 / 7 fate: set them when the spec counts them; <code>honor</code> values of 0 or less are ignored, so a spec can't start a player at 0 honor this way), <code>rings</code> (claimed rings, by element), and the deck sizes <code>conflictDeckSize</code>/<code>dynastyDeckSize</code>.</td></tr>
         <tr><td><code>skipAutoSetup</code>, <code>skipAutoFirstPlayer</code></td><td>Stop before the stronghold provinces or the first player are chosen.</td></tr>
     </tbody>
 </table>
@@ -337,7 +337,7 @@ this.whileAttached({
     <li><code>this.player1.clickCard(card)</code>, <code>clickPrompt('Text')</code>, <code>clickRing('air')</code>, <code>clickMenu(card, 'Text')</code>, <code>pass()</code>, <code>passConflict()</code>, <code>playAttachment(attachment, target)</code>, <code>playCharacterFromHand(card, fate)</code>, <code>placeCardInProvince(card, location)</code>, <code>moveCard(card, location)</code>.</li>
     <li><code>this.noMoreActions()</code> passes both players' action windows; <code>this.initiateConflict({ type, ring, province, attackers, defenders, jumpTo })</code> declares a conflict (default military at the air ring; with <code>defenders</code>, <code>jumpTo: true</code> also passes its action window); <code>this.flow.finishConflictPhase()</code> and <code>this.advancePhases(phase)</code> move on.</li>
     <li>Letting player2 attack: <code>this.noMoreActions(); this.player1.passConflict(); this.noMoreActions();</code>, then <code>initiateConflict(…)</code> for player2 (Broken Blades' spec).</li>
-    <li>Ending a conflict: <code>this.noMoreActions()</code> in the conflict's action window. When a province breaks, the attacker is asked "Do you wish to discard …?" (<code>clickPrompt('Yes')</code> / <code>'No'</code>); then the winner chooses whether to resolve the ring (<code>clickPrompt("Don't resolve")</code>; buttons match case-insensitively).</li>
+    <li>Ending a conflict: <code>this.noMoreActions()</code> in the conflict's action window. When a province breaks, the attacker is asked "Do you wish to discard …?" (<code>clickPrompt('Yes')</code> / <code>'No'</code>); then the winner chooses whether to resolve the ring (<code>clickPrompt("Don't Resolve the Conflict Ring")</code>; the prompts of the individual ring effects that follow, such as the fire ring's, use <code>"Don't resolve"</code>; buttons match case-insensitively).</li>
     <li>Finding cards: <code>findCardByName(id, location?)</code>, <code>filterCardsByName(id)</code>.</li>
     <li>Matchers: <code>toHavePrompt(title)</code> (the prompt's title or the card name above it), <code>toHavePromptButton(text)</code>, <code>toHaveDisabledPromptButton(text)</code>, <code>toBeAbleToSelect(card)</code>, <code>toBeAbleToSelectRing(element)</code>.</li>
     <li>An action window's prompt is <code>'Action Window'</code>, or <code>'Conflict Action Window'</code> during a conflict. Clicking a card with no usable ability changes nothing, so "can't be used" is <code>clickCard(card)</code> then <code>toHavePrompt('Conflict Action Window')</code>.</li>
