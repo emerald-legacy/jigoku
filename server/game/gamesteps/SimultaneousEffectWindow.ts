@@ -59,7 +59,7 @@ export class SimultaneousEffectWindow extends BaseStep {
         // RRG: the first player orders delayed effects, regardless of who controls them; one player's own effects (several ring effects) they order themselves
         const severalPlayers = new Set(choices.map((choice) => choice.player)).size > 1;
         const player = severalPlayers ? this.currentPlayer : choices[0].player ?? this.currentPlayer;
-        if(choices.length === 1 || !player || (!severalPlayers && !player.optionSettings.orderForcedAbilities)) {
+        if(choices.length === 1 || !player || !player.optionSettings.orderForcedAbilities) {
             this.resolveEffect(choices[0]);
         } else {
             this.promptBetweenChoices(player, choices);

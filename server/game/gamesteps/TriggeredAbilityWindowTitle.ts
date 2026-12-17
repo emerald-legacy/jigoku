@@ -30,12 +30,22 @@ function eventTitle(event: Event): string | undefined {
     return undefined;
 }
 
+// windows in which every ability resolves and a player only chooses the order
+const OrderedAbilityTypes = new Set<AbilityType>([
+    AbilityType.ForcedReaction,
+    AbilityType.ForcedInterrupt,
+    AbilityType.KeywordReaction,
+    AbilityType.KeywordInterrupt
+]);
+
 const AbilityTypeToWord = new Map<AbilityType, string>([
     [AbilityType.WouldInterrupt, 'interrupt'],
     [AbilityType.Interrupt, 'interrupt'],
     [AbilityType.Reaction, 'reaction'],
     [AbilityType.ForcedReaction, 'forced reaction'],
     [AbilityType.ForcedInterrupt, 'forced interrupt'],
+    [AbilityType.KeywordReaction, 'keyword reaction'],
+    [AbilityType.KeywordInterrupt, 'keyword interrupt'],
     [AbilityType.DuelReaction, 'reaction']
 ]);
 
@@ -57,7 +67,7 @@ export const TriggeredAbilityWindowTitle = {
             .map((event) => eventTitle(event) ?? '')
             .filter(Boolean);
 
-        if(abilityType === AbilityType.ForcedReaction || abilityType === AbilityType.ForcedInterrupt) {
+        if(OrderedAbilityTypes.has(abilityType)) {
             return titles.length > 0
                 ? `Choose ${abilityWord} order for ${FormatTitles(titles)}`
                 : `Choose ${abilityWord} order`;

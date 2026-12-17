@@ -435,6 +435,7 @@ describe('Togashi Yokuni', function() {
             });
 
             it('should correctly copy Spiritcaller\'s ability', function() {
+                this.player1.player.optionSettings.orderForcedAbilities = true;
                 this.spiritcaller = this.player2.clickCard('kitsu-spiritcaller');
                 this.toturi = this.player2.clickCard('akodo-toturi');
                 this.togashiYokuni = this.player1.clickCard('togashi-yokuni');

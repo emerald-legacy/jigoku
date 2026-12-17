@@ -67,6 +67,7 @@ describe('Jurojin\'s Curse', function() {
             });
 
             it('should allow two triggers from both players', function() {
+                this.player2.player.optionSettings.orderForcedAbilities = true;
                 this.curse2 = this.player2.playAttachment('jurojin-s-curse', this.isawaKaede);
                 this.noMoreActions();
                 this.player1.clickPrompt('Done');
