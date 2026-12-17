@@ -82,6 +82,7 @@ describe('Prayers on the Eve of Battle', function () {
             });
 
             it('is removed from the game when the attached character sits the conflict out', function () {
+                this.player1.player.optionSettings.orderForcedAbilities = true;
                 const fate = this.player1.fate;
 
                 this.noMoreActions();
@@ -100,6 +101,7 @@ describe('Prayers on the Eve of Battle', function () {
             });
 
             it('happy path', function () {
+                this.player1.player.optionSettings.orderForcedAbilities = true;
                 const fate = this.player1.fate;
                 const fate2 = this.player2.fate;
 

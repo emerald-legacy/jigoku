@@ -25,6 +25,7 @@ describe('Declaration of Dominion', function() {
         });
 
         it('should give pride to one participating character on each side', function() {
+            this.player1.player.optionSettings.orderForcedAbilities = true;
             this.noMoreActions();
             this.initiateConflict({
                 province: this.ancestralLands,
