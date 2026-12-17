@@ -49,6 +49,9 @@ describe('Declaration of Dominion', function() {
 
             this.noMoreActions();
             expect(this.getChatLogs(10)).toContain('player1 won a military conflict 2 vs 1');
+            expect(this.player1).toHavePrompt('Choose keyword reaction order');
+            expect(this.player1).toBeAbleToSelect(this.brashSamurai);
+            expect(this.player1).toBeAbleToSelect(this.asami);
             this.player1.clickCard(this.brashSamurai);
             expect(this.getChatLogs(3)).toContain('Brash Samurai is honored due to their Pride');
             expect(this.getChatLogs(3)).toContain('Kakita Asami is dishonored due to their Pride');
